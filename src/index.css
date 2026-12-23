@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Provisional Brand Design Tokens for ASSETIND
+ * ------------------------------------------------------------------
+ * Official brand guidelines are pending. Replace the CSS custom
+ * properties below (or override them via BrandProvider / brand.ts)
+ * to re-theme the entire website instantly.
+ */
+:root {
+  --brand-primary: #163a2c;       /* Forest Green */
+  --brand-primary-mid: #23523f;   /* Mid Forest Green */
+  --brand-primary-dark: #0e261d;  /* Deep Canopy Green */
+  --brand-primary-soft: #e9efe9;  /* Sage Mist Tint */
+
+  --brand-surface: #fbf9f5;       /* Warm White */
+  --brand-surface-alt: #f2ede3;   /* Warm Linen */
+
+  --brand-charcoal: #1b1e1c;      /* Deep Charcoal */
+  --brand-charcoal-soft: #262b28; /* Elevated Charcoal */
+  --brand-muted: #5a615c;         /* Slate Sage Muted Text */
+
+  --brand-accent: #c96a32;        /* Muted Terracotta Orange */
+  --brand-accent-hover: #ae5623;  /* Deepened Terracotta */
+  --brand-accent-soft: #f7ece4;   /* Warm Terracotta Wash */
+
+  --brand-border: #e1dcd1;        /* Warm Hairline Border */
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--brand-surface);
+    color: var(--brand-charcoal);
+    scroll-padding-top: 84px;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: 'Fraunces', Georgia, Cambria, serif;
+    font-variation-settings: 'SOFT' 35, 'WONK' 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .tabular-figures {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .editorial-grid-lines {
+    background-image: linear-gradient(
+      to right,
+      rgba(22, 58, 44, 0.05) 1px,
+      transparent 1px
+    );
+    background-size: 25% 100%;
+  }
+
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(14, 38, 29, 0.68) 0%,
+      rgba(14, 38, 29, 0.42) 38%,
+      rgba(17, 22, 19, 0.78) 100%
+    );
+  }
+
+  .hero-scrim-side {
+    background: linear-gradient(
+      95deg,
+      rgba(14, 38, 29, 0.84) 0%,
+      rgba(14, 38, 29, 0.56) 52%,
+      rgba(14, 38, 29, 0.18) 100%
+    );
+  }
+
+  .grain-subtle {
+    position: relative;
+  }
+  .grain-subtle::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.7) 1px, transparent 0);
+    background-size: 18px 18px;
+  }
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 80ms;
+}
+.reveal-delay-2 {
+  transition-delay: 160ms;
+}
+.reveal-delay-3 {
+  transition-delay: 240ms;
+}
+.reveal-delay-4 {
+  transition-delay: 320ms;
+}
+
+/* Hero subtle entrance */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slowZoom {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.animate-hero-in {
+  animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hero-image {
+  animation: slowZoom 12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .animate-hero-in,
+  .animate-hero-image,
+  .animate-modal-in {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
